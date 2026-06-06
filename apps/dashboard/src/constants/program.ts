@@ -1,0 +1,30 @@
+export const programs = [
+  {
+    name: "Les Jardins d'Émeraude",
+    localisation: 'Lyon 3ème',
+    status: 'forSale',
+    total: 47,
+    available: 28,
+    sold: 19,
+    averagePrice: 285000,
+  },
+  {
+    name: 'Résidence Horizon',
+    localisation: 'Villeurbanne',
+    status: 'preSale',
+    total: 63,
+    available: 51,
+    reserved: 12,
+    averagePrice: 320000,
+  },
+  {
+    name: 'Skyline Premium',
+    localisation: 'Lyon Part-Dieu',
+    status: 'delivery',
+    delivery: new Date().getFullYear() + 1,
+    total: 89,
+    available: 76,
+    reserved: 13,
+    averagePrice: 485000,
+  },
+];

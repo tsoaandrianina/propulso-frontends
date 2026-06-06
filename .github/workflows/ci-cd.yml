@@ -1,0 +1,159 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - prod
+  pull_request:
+    branches:
+      - main
+      - prod
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Lint
+        run: yarn lint
+
+  build-dashboard:
+    name: build-dashboard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build dashboard
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+        run: yarn workspace dashboard build
+        env:
+          VITE_BASE_API_URL: ${{ secrets.VITE_BASE_API_URL }}
+          VITE_ACCESS_TOKEN: ${{ secrets.VITE_ACCESS_TOKEN }}
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_PROGRAM_WEB_URL: ${{ secrets.VITE_PROGRAM_WEB_URL }}
+
+      - name: Upload dashboard dist
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard/dist
+
+  build-web:
+    name: build-web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build web
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+        run: yarn workspace web build
+        env:
+          VITE_BASE_API_URL: ${{ secrets.VITE_BASE_API_URL }}
+
+      - name: Upload web dist
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+
+  deploy-dashboard:
+    name: deploy-dashboard
+    runs-on: ubuntu-latest
+    needs: build-dashboard
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download dashboard dist files
+        uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard/dist
+
+      - name: Deploy dashboard to Server
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          username: ${{ secrets.SFTP_USERNAME }}
+          server: ${{ secrets.SFTP_SERVER }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          port: ${{ secrets.SFTP_PORT }}
+          local_path: './apps/dashboard/dist/*'
+          remote_path: ${{ secrets.SFTP_DASHBOARD_DIR }}
+          sftp_only: true
+
+      - name: Verify dashboard deployment
+        run: |
+          echo "✅ Dashboard deployment completed to ${{ secrets.SFTP_DASHBOARD_DIR }}"
+          echo "📅 Deployed at: $(date)"
+
+  deploy-web:
+    name: deploy-web
+    runs-on: ubuntu-latest
+    needs: build-web
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download web dist files
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+
+      - name: Deploy web to Server
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          username: ${{ secrets.SFTP_USERNAME }}
+          server: ${{ secrets.SFTP_SERVER }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          port: ${{ secrets.SFTP_PORT }}
+          local_path: './apps/web/dist/*'
+          remote_path: ${{ secrets.SFTP_WEB_DIR }}
+          sftp_only: true
+
+      - name: Verify web deployment
+        run: |
+          echo "✅ Web deployment completed to ${{ secrets.SFTP_WEB_DIR }}"
+          echo "📅 Deployed at: $(date)"

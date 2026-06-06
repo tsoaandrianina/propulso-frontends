@@ -1,0 +1,6 @@
+import Programs from '@/features/programs'
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/_authenticated/programs/')({
+  component: Programs,
+})

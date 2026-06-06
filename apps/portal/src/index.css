@@ -1,0 +1,50 @@
+@import '@workspace/ui/globals.css';
+
+:root {
+  --dark-bg: #0a0e27;
+  --dark-card: #141829;
+  --dark-border: #1e2139;
+  --dark-text-primary: #ffffff;
+  --dark-text: #e5e5e5;
+  --dark-text-secondary: #8b92b0;
+}
+
+@theme inline {
+  --color-dark-bg: var(--dark-bg);
+  --color-dark-card: var(--dark-card);
+  --color-dark-border: var(--dark-border);
+  --color-dark-text-primary: var(--dark-text-primary);
+  --color-dark-text: var(--dark-text);
+  --color-dark-text-secondary: var(--dark-text-secondary);
+}
+
+@layer base {
+  body {
+    font-family:
+      ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+      'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  }
+
+  /* Styles pour les options des select dans le header */
+  select option {
+    background-color: #141829;
+    color: #ffffff;
+  }
+
+  select:focus option:checked {
+    background-color: #1e2139;
+    color: #ffffff;
+  }
+
+  .doc-row {
+    transition: all 0.2s ease;
+  }
+
+  .doc-row:hover {
+    background: rgba(59, 130, 246, 0.05);
+  }
+
+  .doc-row.selected {
+    background: rgba(59, 130, 246, 0.1);
+  }
+}

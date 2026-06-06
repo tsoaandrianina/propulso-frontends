@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew clean:*)",
+      "Bash(ls g:/works/vizion-studio/projects/propulso-cms/src/test/java/immo/propulso/cms/lead/infrastructure/adapter/in/web/*Task*)",
+      "Bash(./gradlew compileTestJava)",
+      "Bash(xargs sed:*)"
+    ]
+  }
+}

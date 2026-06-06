@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.\\(ts|tsx\\)$\")",
+      "Read(//g/works/vizion-studio/projects/**)",
+      "Bash(grep -E \"\\\\.\\(tsx?|jsx?\\)$\")",
+      "Bash(npx tsc:*)",
+      "Bash(nslookup -type=MX vizion-studio.com)",
+      "Bash(./gradlew compileJava compileTestJava)"
+    ]
+  }
+}

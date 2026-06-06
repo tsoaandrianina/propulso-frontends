@@ -1,0 +1,340 @@
+/*
+  Minimum viable styles for Tridi
+*/
+
+.tridi-viewer {
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+  outline: none;
+}
+
+.tridi-draggable-true {
+  cursor: grab;
+}
+
+.tridi-recording-true {
+  cursor: cell !important;
+}
+
+.tridi-viewer-image {
+  width: 100%;
+  margin: auto;
+}
+.tridi-viewer-image-shown {
+  display: block;
+}
+.tridi-viewer-image-hidden {
+  display: none;
+}
+
+/* Hint */
+
+.tridi-hint-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(237, 237, 237, 0.3);
+  z-index: 100;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.tridi-hint {
+  width: 80px;
+  height: 80px;
+  background: #333;
+  opacity: 1;
+  color: #fff;
+  border-radius: 50%;
+  -webkit-transition: box-shadow 0.1s; /* Safari */
+  transition: box-shadow 0.1s;
+  position: relative;
+}
+
+.tridi-hint:before,
+.tridi-hint:after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.tridi-hint:before {
+  border-width: 15px 15px 15px 0;
+  border-color: transparent #fff transparent transparent;
+  left: 9px;
+}
+
+.tridi-hint:after {
+  border-width: 15px 0 15px 15px;
+  border-color: transparent transparent transparent #fff;
+  right: 9px;
+}
+
+.tridi-hint-text {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  margin-top: 8px;
+}
+
+.tridi-hint-overlay:hover .tridi-hint,
+.tridi-hint-overlay:focus .tridi-hint {
+  box-shadow: 0 0 16px 1px #333;
+}
+
+/* Loading state */
+
+.tridi-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 101;
+}
+
+.container {
+  position: relative;
+  max-width: 220px;
+  height: auto;
+}
+
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 5px solid var(--primary);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+.powered_by {
+  width: auto;
+  height: auto;
+  border: 0px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+  color: rgb(0, 0, 0);
+  text-align: left;
+  white-space: nowrap;
+  padding: 0px 1px;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.logo img {
+  width: 100%;
+  -webkit-user-drag: none;
+}
+
+.loader_container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.progress {
+  text-wrap: nowrap;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animations */
+
+@-webkit-keyframes load8 {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@keyframes load8 {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-moz-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-o-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-ms-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.tridi-status-info {
+  /* your styles here, e.g.: */
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.tridi-info-label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+  color: #333;
+}
+
+.tridi-info-value {
+  color: #555;
+}
+
+.tridi-status-bar {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+}
+
+.tridi-control-bar {
+  height: 40px;
+  width: fit-content;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.tridi-control-button {
+  width: 40px;
+  height: 40px;
+  margin: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tridi-compass {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+}
+
+.tridi-loading-indicator {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-radius: 2rem;
+}
+
+.tridi-compass-img {
+  width: 3.5rem;
+  height: 3.5rem;
+  transition-property: transform;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .tridi-control-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tridi-control-bar {
+    bottom: 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1024px) {
+  .tridi-compass {
+    top: 1.5rem;
+  }
+}

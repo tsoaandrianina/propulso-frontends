@@ -1,0 +1,16 @@
+import * as React from 'react';
+import { Outlet, createRootRoute } from '@tanstack/react-router';
+import { Toaster } from '@workspace/ui/components/sonner';
+
+export const Route = createRootRoute({
+  component: RootComponent,
+});
+
+function RootComponent() {
+  return (
+    <React.Fragment>
+      <Outlet />
+      <Toaster />
+    </React.Fragment>
+  );
+}
